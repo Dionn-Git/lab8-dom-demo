@@ -1,0 +1,41 @@
+const title= document.getElementById("title");
+const nameInput=document.getElementById("nameInput");
+const ageInput=document.getElementById("ageInput");
+const output=document.getElementById("output");
+
+//query
+const description=document.querySelector("description");
+const button=document.querySelector("#btnClick");
+
+//event handler
+button.addEventListener("click", function(){
+    button.textContent="Clicked!";
+
+    let name = nameInput.value;
+    let age = ageInput.value;
+
+    output.innerHTML = "<p style='color:green;'> Button was Clicked! </p>";
+
+    //loose equality
+    if (age == 18){
+        output.innerHTML += "<p style='color:blue;'> You are 18 years old! </p>";
+    }
+    else {
+        output.innerHTML += "<p style='color:red;'> You are not 18 years old!</p>";
+    }
+
+    //strict equality
+    if (age === '18'){
+        output.innerHTML += "<p style='color:blue;'> You are 18 years old! (STRICT)</p>";
+    }
+    else {
+        output.innerHTML += "<p style='color:red;'> You are not 18 years old! (STRICT)</p>";
+    }
+
+    if(name != "") {
+        output.innerHTML += "<p style='color:purple;'> Hello, I am " +  name + " and I am " + age + "!</p>";
+    }
+    else {
+        output.innerHTML += "<p style='color:orange;'> Please enter your name.</p>";
+    }
+});
